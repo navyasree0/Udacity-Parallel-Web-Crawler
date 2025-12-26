@@ -20,31 +20,16 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-/**
- * Guice dependency injection module that installs all the required dependencies to run the web
- * crawler application. Callers should use it like this:
- *
- * <pre>{@code
- *   CrawlerConfiguration config = ...;
- *   WebCrawler crawler =
- *       Guice.createInjector(new WebCrawlerModule(config))
- *           .getInstance(WebCrawler.class);
- * }</pre>
- */
 public final class WebCrawlerModule extends AbstractModule {
 
   private final CrawlerConfiguration config;
 
-  /**
-   * Installs a web crawler that conforms to the given {@link CrawlerConfiguration}.
-   */
   public WebCrawlerModule(CrawlerConfiguration config) {
     this.config = Objects.requireNonNull(config);
   }
 
   @Override
   protected void configure() {
-    // Multibinder provides a way to implement the strategy pattern through dependency injection.
     Multibinder<WebCrawler> multibinder =
         Multibinder.newSetBinder(binder(), WebCrawler.class, Internal.class);
     multibinder.addBinding().to(SequentialWebCrawler.class);
